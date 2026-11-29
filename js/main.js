@@ -38,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('active');
-      mobileMenuBtn.setAttribute('aria-expanded', String(mobileMenu.classList.contains('active')));
       const spans = mobileMenuBtn.querySelectorAll('span');
       if (mobileMenu.classList.contains('active')) {
         spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
@@ -54,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.remove('active');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
         const spans = mobileMenuBtn.querySelectorAll('span');
         spans[0].style.transform = '';
         spans[1].style.opacity = '';
@@ -122,4 +120,3 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
-
